@@ -602,7 +602,7 @@ function IcsDose() {
                     <rect x={sx(0)} y={14} width={sx(lo) - sx(0)} height={16} fill={hsl(150, 0.7)} rx={3} />
                     <rect x={sx(lo)} y={14} width={Math.max(0, sx(md) - sx(lo))} height={16} fill={hsl(45, 0.7)} />
                     <rect x={sx(md)} y={14} width={Math.max(0, sx(max) - sx(md))} height={16} fill={hsl(0, 0.6)} rx={3} />
-                    {[lo, md].map((t) => <text key={t} x={sx(t)} y={44} fontSize={10} textAnchor="middle" fill="currentColor" className="text-muted-foreground">{t}</text>)}
+                    {[...new Set([lo, md])].map((t) => <text key={t} x={sx(t)} y={44} fontSize={10} textAnchor="middle" fill="currentColor" className="text-muted-foreground">{t}</text>)}
                     <path d={`M${sx(daily)},12 l-6,-9 h12 z`} fill="hsl(var(--foreground))" />
                   </g>
                 );

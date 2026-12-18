@@ -345,17 +345,17 @@ export const DOMAIN: Domain = {
           data: [{ label: 'SpO2 at rest', value: '95%' }, { label: 'Chest exam', value: 'Prolonged expiration, scattered wheeze' }],
           choices: [
             { text: 'Spirometry before and after bronchodilator', correct: true, feedback: 'Right. COPD cannot be diagnosed without post-bronchodilator spirometry, and household biomass smoke is a recognized cause (COPD-P).' },
-            { text: 'Chest radiograph only', feedback: 'A radiograph neither confirms nor excludes airflow obstruction.' },
-            { text: 'Reassure: never smokers do not get COPD', feedback: 'Wrong. Pollution, including household biomass smoke, is a major etiotype worldwide.' },
+            { text: 'Chest radiograph to look for hyperinflation', feedback: 'A radiograph neither confirms nor excludes airflow obstruction.' },
+            { text: 'Reassure her: never smokers do not get COPD', feedback: 'Wrong. Pollution, including household biomass smoke, is a major etiotype worldwide.' },
           ],
         },
         {
           prompt: 'Spirometry returns. What do you conclude?',
           data: [{ label: 'Post-BD FEV1/FVC', value: '0.67', flag: 'low' }, { label: 'Post-BD FEV1', value: '68% predicted', flag: 'low' }, { label: 'Bronchodilator response', value: '+90 mL' }],
           choices: [
-            { text: 'Diagnose GOLD 2 COPD now', feedback: 'Close, but a single ratio between 0.60 and 0.80 should be confirmed first.' },
-            { text: 'Obstruction on this test; repeat spirometry on another day to confirm', correct: true, feedback: 'Right. A ratio between 0.60 and 0.80 on one test is repeated on a separate occasion before labelling.' },
-            { text: 'Asthma, because the ratio is low', feedback: 'A low ratio with a small bronchodilator response does not make asthma; history and repeat testing decide.' },
+            { text: 'Diagnose GOLD 2 COPD now and start treatment', feedback: 'Close, but a single ratio between 0.60 and 0.80 should be confirmed first.' },
+            { text: 'Repeat spirometry on another day to confirm', correct: true, feedback: 'Right. This test shows obstruction, but a ratio between 0.60 and 0.80 on one test is repeated on a separate occasion before labelling.' },
+            { text: 'Diagnose asthma, because the ratio is low', feedback: 'A low ratio with a small bronchodilator response does not make asthma; history and repeat testing decide.' },
           ],
         },
         {
@@ -371,17 +371,17 @@ export const DOMAIN: Domain = {
           prompt: 'What further assessment does every patient like her need?',
           data: [{ label: 'Blood eosinophils', value: '180 cells/µL' }],
           choices: [
-            { text: 'Alpha-1 antitrypsin testing, and consider chest CT once', correct: true, feedback: 'Right. Test every patient with COPD once for AATD; GOLD 2027 suggests CT at least once where available.' },
-            { text: 'Methacholine challenge', feedback: 'Not needed: obstruction is already confirmed.' },
-            { text: 'Sweat chloride test', feedback: 'Not indicated without features of cystic fibrosis.' },
+            { text: 'AAT testing, and consider chest CT once', correct: true, feedback: 'Right. Test every patient with COPD once for AATD; GOLD 2027 suggests CT at least once where available.' },
+            { text: 'Methacholine challenge to look for asthma', feedback: 'Not needed: obstruction is already confirmed.' },
+            { text: 'Sweat chloride test to exclude cystic fibrosis', feedback: 'Not indicated without features of cystic fibrosis.' },
           ],
         },
         {
           prompt: 'Which initial treatment fits?',
           choices: [
-            { text: 'LABA + LAMA, rescue bronchodilator, rehabilitation referral, cleaner cooking fuel', correct: true, feedback: 'Right. Group E with eos <300 starts LABA + LAMA; exposure reduction and rehab are core.' },
-            { text: 'LABA + ICS', feedback: 'LABA + ICS is not encouraged in COPD without asthma.' },
-            { text: 'LAMA alone', feedback: 'LAMA alone is the group A start; she is E.' },
+            { text: 'LABA + LAMA, rehab and cleaner cooking fuel', correct: true, feedback: 'Right. Group E with eos <300 starts LABA + LAMA with a rescue bronchodilator; exposure reduction (cleaner cooking fuel) and a rehabilitation referral are core.' },
+            { text: 'LABA + ICS, plus rehab and cleaner cooking fuel', feedback: 'LABA + ICS is not encouraged in COPD without asthma.' },
+            { text: 'LAMA alone, plus rehab and cleaner cooking fuel', feedback: 'LAMA alone is the group A start; she is E.' },
           ],
         },
       ],
@@ -396,7 +396,7 @@ export const DOMAIN: Domain = {
         {
           prompt: 'A 44-year-old father with basal emphysema was just found to have Pi*ZZ alpha-1 antitrypsin deficiency. His 10-year-old daughter is well. What do you advise about her?',
           choices: [
-            { text: 'Offer AATD testing: first-degree relatives of an index case should be tested', correct: true, feedback: 'Right. Family testing is recommended after an index diagnosis, and it changes counselling for a child.' },
+            { text: 'Offer her AATD testing now', correct: true, feedback: 'Right. First-degree relatives of an index case should be tested. Family testing is recommended after an index diagnosis, and it changes counselling for a child.' },
             { text: 'Wait until she has symptoms', feedback: 'Lung damage is silent for years; knowing early allows lifelong smoke avoidance.' },
             { text: 'Test only if she starts smoking', feedback: 'Testing is offered to first-degree relatives regardless of smoking.' },
           ],
@@ -404,25 +404,25 @@ export const DOMAIN: Domain = {
         {
           prompt: 'Which test do you order?',
           choices: [
-            { text: 'Genotyping, with a serum AAT level drawn while well', correct: true, feedback: 'Right. Genotyping is the preferred diagnostic test; the level is interpreted alongside it, in a stable state.' },
-            { text: 'Spirometry alone', feedback: 'Normal spirometry in a child does not exclude deficiency.' },
-            { text: 'Chest CT', feedback: 'Radiation without diagnostic value at this stage.' },
+            { text: 'Genotyping plus a serum AAT level', correct: true, feedback: 'Right. Genotyping is the preferred diagnostic test; the level is interpreted alongside it and drawn while well, in a stable state.' },
+            { text: 'Spirometry alone to screen for deficiency', feedback: 'Normal spirometry in a child does not exclude deficiency.' },
+            { text: 'Chest CT to look for early emphysema', feedback: 'Radiation without diagnostic value at this stage.' },
           ],
         },
         {
           prompt: 'Results return. Spirometry is normal for age.',
           data: [{ label: 'Genotype', value: 'Pi*ZZ', flag: 'low' }, { label: 'Serum AAT', value: '24 mg/dL', flag: 'low' }, { label: 'FEV1/FVC (z-score)', value: '-0.4' }, { label: 'ALT', value: '48 U/L', flag: 'high' }],
           choices: [
-            { text: 'Severe deficiency: counsel lifelong avoidance of smoking and vaping, a smoke-free home, and arrange liver follow-up', correct: true, feedback: 'Right. AAT <57 mg/dL (<11 µM) is severe deficiency; the lungs are protected chiefly by avoiding smoke, and the liver needs monitoring.' },
-            { text: 'Diagnose COPD-G', feedback: 'She has no airflow obstruction, so she does not have COPD.' },
-            { text: 'Start augmentation therapy now', feedback: 'Augmentation is for adults (over 18) who do not smoke, with severe deficiency and documented loss of lung function.' },
+            { text: 'Smoke-avoidance counselling and liver follow-up', correct: true, feedback: 'Right. AAT <57 mg/dL (<11 µM) is severe deficiency. The lungs are protected chiefly by avoiding smoke: counsel lifelong avoidance of smoking and vaping and a smoke-free home. The liver needs monitoring, so arrange follow-up.' },
+            { text: 'Diagnose COPD-G, given the Pi*ZZ genotype', feedback: 'She has no airflow obstruction, so she does not have COPD.' },
+            { text: 'Severe deficiency: start augmentation therapy now', feedback: 'Augmentation is for adults (over 18) who do not smoke, with severe deficiency and documented loss of lung function.' },
           ],
         },
         {
           prompt: 'Her mother asks what to do about the 16-year-old brother.',
           choices: [
-            { text: 'Offer him testing too, as a first-degree relative', correct: true, feedback: 'Right. Siblings of a Pi*ZZ child each carry a real risk; test them as well.' },
-            { text: 'No need: deficiency skips a generation', feedback: 'Wrong. AATD is codominant; each child of two carriers can be affected.' },
+            { text: 'Offer him AATD testing too', correct: true, feedback: 'Right. He is a first-degree relative, and siblings of a Pi*ZZ child each carry a real risk; test them as well.' },
+            { text: 'No need: it skips a generation', feedback: 'Wrong. AATD is codominant; each child of two carriers can be affected.' },
             { text: 'Only test if he has jaundice', feedback: 'Many affected people never have liver symptoms.' },
           ],
         },
@@ -440,42 +440,42 @@ export const DOMAIN: Domain = {
           data: [{ label: 'Post-BD FEV1', value: '41% predicted', flag: 'low' }, { label: 'Chronic cough and sputum', value: 'Yes, for years' }, { label: 'Blood eosinophils', value: '70 cells/µL', flag: 'low' }],
           choices: [
             { text: 'Check inhaler technique and adherence', correct: true, feedback: 'Right. GOLD reviews technique, adherence and smoking before changing drugs.' },
-            { text: 'Add an ICS straight away', feedback: 'Review comes first, and at eos <100 an ICS is unlikely to help.' },
-            { text: 'Start long-term prednisone 5 mg', feedback: 'Long-term systemic steroids cause harm and are avoided.' },
+            { text: 'Add an ICS straight away as triple therapy', feedback: 'Review comes first, and at eos <100 an ICS is unlikely to help.' },
+            { text: 'Start prednisone 5 mg daily, long term', feedback: 'Long-term systemic steroids cause harm and are avoided.' },
           ],
         },
         {
           prompt: 'Technique is good. Which add-on fits the GOLD exacerbation track?',
           choices: [
-            { text: 'LABA + LAMA + ICS', feedback: 'Escalation to triple is advised when eosinophils are ≥100 cells/µL; here they are 70.' },
+            { text: 'Step up to LABA + LAMA + ICS', feedback: 'Escalation to triple is advised when eosinophils are ≥100 cells/µL; here they are 70.' },
             { text: 'Roflumilast or azithromycin', correct: true, feedback: 'Right. With eos <100, GOLD favors roflumilast (FEV1 <50% and chronic bronchitis, both present) or azithromycin (preferably in former smokers).' },
-            { text: 'Dupilumab', feedback: 'Dupilumab needs eos ≥300 cells/µL on triple therapy.' },
+            { text: 'Dupilumab as a biologic add-on', feedback: 'Dupilumab needs eos ≥300 cells/µL on triple therapy.' },
           ],
         },
         {
           prompt: 'You choose roflumilast. How do you start it?',
           data: [{ label: 'Weight', value: '58 kg, BMI 19' }, { label: 'Mood', value: 'History of depression, stable' }],
           choices: [
-            { text: '250 µg daily for 4 weeks, then 500 µg; monitor weight and mood', correct: true, feedback: 'Right. The starter dose reduces discontinuation; low weight and past depression need close monitoring.' },
-            { text: '500 µg twice daily', feedback: 'The maintenance dose is 500 µg once daily.' },
-            { text: 'Use it as a rescue for breathlessness', feedback: 'Roflumilast is not a bronchodilator.' },
+            { text: '250 µg daily for 4 weeks, then 500 µg daily', correct: true, feedback: 'Right. The starter dose reduces discontinuation. Monitor weight and mood: low weight and past depression need close monitoring.' },
+            { text: '500 µg twice daily, starting from the first day', feedback: 'The maintenance dose is 500 µg once daily, and a 250 µg starter dose comes first.' },
+            { text: 'Take it as needed as a rescue for breathlessness', feedback: 'Roflumilast is not a bronchodilator.' },
           ],
         },
         {
           prompt: 'After 3 months he has lost 4 kg and has persistent diarrhea. Another option?',
           data: [{ label: 'QTc', value: '428 ms' }, { label: 'Audiometry', value: 'Normal for age' }],
           choices: [
-            { text: 'Stop roflumilast and consider azithromycin 250 mg daily', correct: true, feedback: 'Right. Weight loss is a reason to stop roflumilast; azithromycin is reasonable with a normal QTc and hearing in a former smoker.' },
-            { text: 'Add theophylline', feedback: 'Not part of the GOLD exacerbation track.' },
-            { text: 'Double the roflumilast dose', feedback: 'Adverse effects are dose-related; this makes them worse.' },
+            { text: 'Switch to azithromycin 250 mg daily', correct: true, feedback: 'Right. Weight loss is a reason to stop roflumilast; consider azithromycin, which is reasonable with a normal QTc and hearing in a former smoker.' },
+            { text: 'Add theophylline and keep roflumilast', feedback: 'Theophylline is not part of the GOLD exacerbation track, and the weight loss is a reason to stop roflumilast.' },
+            { text: 'Double the roflumilast dose to 1000 µg daily', feedback: 'Adverse effects are dose-related; this makes them worse. The maintenance dose is 500 µg daily.' },
           ],
         },
         {
           prompt: 'What do you monitor on azithromycin?',
           choices: [
-            { text: 'Hearing and the QT interval, plus exacerbation frequency', correct: true, feedback: 'Right. In the Albert trial hearing decrements were more common (25% vs 20%).' },
-            { text: 'Blood eosinophils monthly', feedback: 'Eosinophils do not guide azithromycin.' },
-            { text: 'Serum theophylline levels', feedback: 'He is not on theophylline.' },
+            { text: 'Hearing and the QT interval', correct: true, feedback: 'Right. Track exacerbation frequency as well. In the Albert trial hearing decrements were more common (25% vs 20%).' },
+            { text: 'Blood eosinophil count every month', feedback: 'Eosinophils do not guide azithromycin.' },
+            { text: 'Serum theophylline levels monthly', feedback: 'He is not on theophylline.' },
           ],
         },
       ],
@@ -491,33 +491,33 @@ export const DOMAIN: Domain = {
           prompt: 'A 61-year-old woman on LABA + LAMA + ICS (two separate inhalers) had three moderate exacerbations this year. What is the first move?',
           data: [{ label: 'Blood eosinophils', value: '420 cells/µL', flag: 'high' }, { label: 'Chronic cough and sputum', value: 'Yes' }, { label: 'Inhaler check', value: 'Exhales into the MDI; no spacer', flag: 'low' }],
           choices: [
-            { text: 'Correct technique, simplify to a single triple inhaler, recheck adherence', correct: true, feedback: 'Right. Poor technique is the commonest cause of apparent failure; review comes before biologics.' },
-            { text: 'Start dupilumab today', feedback: 'Fix technique first; biologics are for patients exacerbating on properly used triple therapy.' },
-            { text: 'Withdraw the ICS', feedback: 'With eos ≥300, ICS withdrawal is more likely to be followed by exacerbations.' },
+            { text: 'Fix technique and switch to one triple inhaler', correct: true, feedback: 'Right. Correct the technique, simplify to a single triple inhaler and recheck adherence. Poor technique is the commonest cause of apparent failure; review comes before biologics.' },
+            { text: 'Start dupilumab today, given eosinophils of 420', feedback: 'Fix technique first; biologics are for patients exacerbating on properly used triple therapy.' },
+            { text: 'Withdraw the ICS to cut the pneumonia risk', feedback: 'With eos ≥300, ICS withdrawal is more likely to be followed by exacerbations.' },
           ],
         },
         {
           prompt: 'Six months later, with good technique, she has had two more moderate exacerbations. Eosinophils 390 cells/µL. Which add-on?',
           choices: [
             { text: 'Dupilumab 300 mg SC every 2 weeks', correct: true, feedback: 'Right. Eos ≥300 with chronic bronchitis on triple matches BOREAS and NOTUS (rate ratios 0.70 and 0.66).' },
-            { text: 'Long-term oral prednisone', feedback: 'Recurrent systemic steroids cause osteoporosis and other harm; avoid.' },
-            { text: 'Higher-dose ICS', feedback: 'More ICS adds pneumonia risk without trial evidence of extra benefit here.' },
+            { text: 'Long-term oral prednisone 10 mg daily', feedback: 'Recurrent systemic steroids cause osteoporosis and other harm; avoid.' },
+            { text: 'Switch to a higher-dose ICS inhaler', feedback: 'More ICS adds pneumonia risk without trial evidence of extra benefit here.' },
           ],
         },
         {
           prompt: 'Insurance denies dupilumab. Is there another biologic option?',
           choices: [
             { text: 'Mepolizumab 100 mg SC every 4 weeks', correct: true, feedback: 'Right. MATINEE (eos ≥300 on triple) showed a rate ratio of 0.79; FDA approval came in May 2025.' },
-            { text: 'Omalizumab', feedback: 'Anti-IgE has no COPD indication.' },
-            { text: 'None exists', feedback: 'Two biologics are FDA-approved for COPD with an eosinophilic phenotype.' },
+            { text: 'Omalizumab, dosed by IgE level and weight', feedback: 'Anti-IgE has no COPD indication.' },
+            { text: 'No: dupilumab is the only COPD biologic', feedback: 'Two biologics are FDA-approved for COPD with an eosinophilic phenotype.' },
           ],
         },
         {
           prompt: 'A year later she is exacerbation-free. She asks to stop the ICS to avoid pneumonia; she has never had one.',
           choices: [
-            { text: 'Keep the ICS: eosinophils ≥300 and no pneumonia favor continuing', correct: true, feedback: 'Right. GOLD reserves de-escalation for pneumonia or other considerable side effects, and withdrawal at eos ≥300 risks exacerbations.' },
+            { text: 'Continue the ICS alongside the biologic', correct: true, feedback: 'Right. Eosinophils ≥300 and no pneumonia favor continuing. GOLD reserves de-escalation for pneumonia or other considerable side effects, and withdrawal at eos ≥300 risks exacerbations.' },
             { text: 'Stop the ICS because the biologic replaces it', feedback: 'The trials added biologics on top of triple therapy.' },
-            { text: 'Switch to LABA + ICS', feedback: 'Removing the LAMA loses bronchodilation; LABA + ICS is not encouraged.' },
+            { text: 'Switch to LABA + ICS and stop the LAMA instead', feedback: 'Removing the LAMA loses bronchodilation; LABA + ICS is not encouraged.' },
           ],
         },
       ],

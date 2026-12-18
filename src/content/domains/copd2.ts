@@ -211,16 +211,16 @@ export const DOMAIN: Domain = {
           prompt: 'At the first visit, resting SpO2 on room air is 87%. The patient asks whether oxygen will be needed for life. What do you do?',
           data: [{ label: 'SpO2 room air', value: '87%', flag: 'low' }, { label: 'Days since discharge', value: '5' }],
           choices: [
-            { text: 'Give oxygen now and recheck the indication in the stable state', correct: true, feedback: 'Right. Hypoxemia often improves during recovery, so treat now but confirm the long-term indication once stable.' },
-            { text: 'Commit to lifelong oxygen today', feedback: 'Too early: values just after an exacerbation overestimate the chronic need.' },
-            { text: 'No oxygen until fully recovered', feedback: 'SpO2 87% is severe hypoxemia; withholding oxygen now is unsafe.' },
+            { text: 'Give oxygen now, recheck once stable', correct: true, feedback: 'Right. Hypoxemia often improves during recovery, so treat now but recheck and confirm the long-term indication in the stable state.' },
+            { text: 'Commit to lifelong oxygen starting today', feedback: 'Too early: values just after an exacerbation overestimate the chronic need.' },
+            { text: 'Withhold oxygen until fully recovered', feedback: 'SpO2 87% is severe hypoxemia; withholding oxygen now is unsafe.' },
           ],
         },
         {
           prompt: 'Eight weeks later, room-air ABG shows PaO2 58 mmHg. Hematocrit is 56%. No edema. Does the patient qualify?',
           data: [{ label: 'PaO2', value: '58 mmHg', flag: 'low' }, { label: 'Hematocrit', value: '56%', flag: 'high' }, { label: 'Edema', value: 'None' }],
           choices: [
-            { text: 'No: PaO2 is above 55 mmHg', feedback: 'The 56-59 mmHg band qualifies when there is edema, hematocrit 55% or more, or P pulmonale.' },
+            { text: 'No: the PaO2 of 58 mmHg is above 55 mmHg', feedback: 'The 56-59 mmHg band qualifies when there is edema, hematocrit 55% or more, or P pulmonale.' },
             { text: 'Yes: PaO2 56-59 mmHg with hematocrit 55% or more', correct: true, feedback: 'Correct. ATS 2020 counts this as severe chronic resting hypoxemia.' },
             { text: 'Only if an echocardiogram shows pulmonary hypertension', feedback: 'Hematocrit 55% or more is enough on its own; an echo is not required.' },
           ],
@@ -237,16 +237,16 @@ export const DOMAIN: Domain = {
           prompt: 'On a 6-minute walk with oxygen at 2 L/min the SpO2 falls to 84%; 4 L/min keeps it at 90%. The patient walks to the shops daily. What portable system fits?',
           data: [{ label: 'Exertional SpO2 on 2 L/min', value: '84%', flag: 'low' }, { label: 'Flow needed on exertion', value: '4 L/min', flag: 'high' }],
           choices: [
-            { text: 'Portable liquid oxygen', correct: true, feedback: 'Right. ATS 2020 favors liquid oxygen when more than 3 L/min is needed on exertion in a patient mobile outside the home.' },
-            { text: 'Small portable concentrator at its maximum pulse setting', feedback: 'ATS 2020 names liquid oxygen for this situation: more than 3 L/min on exertion in a patient who goes out.' },
-            { text: 'No portable oxygen; use it only at home', feedback: 'Severe exertional hypoxemia in a mobile patient supports ambulatory oxygen.' },
+            { text: 'Liquid oxygen in a portable unit', correct: true, feedback: 'Right. ATS 2020 favors liquid oxygen when more than 3 L/min is needed on exertion in a patient mobile outside the home.' },
+            { text: 'Portable concentrator at maximum pulse', feedback: 'ATS 2020 names liquid oxygen for this situation: more than 3 L/min on exertion in a patient who goes out.' },
+            { text: 'No portable oxygen; home use only', feedback: 'Severe exertional hypoxemia in a mobile patient supports ambulatory oxygen.' },
           ],
         },
         {
           prompt: 'The patient still smokes and wants help quitting. What do you prescribe?',
           choices: [
-            { text: 'Nicotine patch alone', feedback: 'Reasonable, but ATS 2020 strongly prefers varenicline over the patch.' },
-            { text: 'Varenicline, with a nicotine patch if wanted, plus counseling', correct: true, feedback: 'Correct. Varenicline gave the highest abstinence in EAGLES; adding a patch is a conditional ATS recommendation.' },
+            { text: 'A nicotine patch alone, with counseling', feedback: 'Reasonable, but ATS 2020 strongly prefers varenicline over the patch.' },
+            { text: 'Varenicline with behavioral counseling', correct: true, feedback: 'Correct. Varenicline gave the highest abstinence in EAGLES; adding a nicotine patch if wanted is a conditional ATS recommendation.' },
             { text: 'Bupropion, since it has fewer side effects', feedback: 'Bupropion was less effective than varenicline in EAGLES.' },
           ],
         },
@@ -265,16 +265,16 @@ export const DOMAIN: Domain = {
           data: [{ label: 'Corrected age', value: '37 weeks' }, { label: 'SpO2 room air', value: '97%' }],
           choices: [
             { text: 'Nothing, since SpO2 is normal at sea level', feedback: 'Sea-level saturation does not predict how a preterm infant copes with cabin hypoxia.' },
-            { text: 'A hypoxic challenge test first', feedback: 'BTS 2022 does not ask for a test here: preterm infants before their due date get in-flight oxygen.' },
-            { text: 'In-flight oxygen, because they are not yet at their due date', correct: true, feedback: 'Correct. BTS 2022 advises in-flight oxygen for preterm infants not yet at their expected due date.' },
+            { text: 'A hypoxic challenge test before booking', feedback: 'BTS 2022 does not ask for a test here: preterm infants before their due date get in-flight oxygen.' },
+            { text: 'In-flight oxygen for both infants', correct: true, feedback: 'Correct. They are not yet at their due date, and BTS 2022 advises in-flight oxygen for preterm infants not yet at their expected due date.' },
           ],
         },
         {
           prompt: 'The trip is postponed. At 9 months, one twin still has chronic lung disease and is off oxygen. What do you advise?',
           choices: [
-            { text: 'Consider a hypoxic challenge test before flying', correct: true, feedback: 'Right. BTS 2022: consider testing infants under 1 year with chronic lung disease.' },
+            { text: 'Consider a hypoxic challenge test', correct: true, feedback: 'Right. BTS 2022: before flying, consider testing infants under 1 year with chronic lung disease.' },
             { text: 'In-flight oxygen at 4 L/min without testing', feedback: 'Testing first tells you whether oxygen is needed at all.' },
-            { text: 'Flying is unsafe before age 2', feedback: 'There is no such ban; assessment decides.' },
+            { text: 'Avoid flying: it is unsafe before age 2', feedback: 'There is no such ban; assessment decides.' },
           ],
         },
         {
@@ -282,7 +282,7 @@ export const DOMAIN: Domain = {
           data: [{ label: 'SpO2 on 15% oxygen', value: '83%', flag: 'low' }, { label: 'Baseline SpO2', value: '97%' }],
           choices: [
             { text: 'No oxygen; 83% is acceptable in infants', feedback: 'Below 85% on the test is the BTS threshold for in-flight oxygen.' },
-            { text: 'Arrange in-flight oxygen', correct: true, feedback: 'Correct. BTS 2022: SpO2 below 85% on the test means in-flight oxygen; 85-90% is clinical judgment.' },
+            { text: 'Arrange in-flight oxygen for the trip', correct: true, feedback: 'Correct. BTS 2022: SpO2 below 85% on the test means in-flight oxygen; 85-90% is clinical judgment.' },
             { text: 'Repeat the test until it reads 85%', feedback: 'Repeating to get a better number does not change the risk.' },
           ],
         },
@@ -291,8 +291,8 @@ export const DOMAIN: Domain = {
           data: [{ label: 'Resting SpO2', value: '94%' }, { label: 'Walk-test nadir', value: '82%', flag: 'low' }, { label: 'PaCO2', value: '40 mmHg' }],
           choices: [
             { text: 'Nothing, since resting SpO2 is above 92%', feedback: 'Desaturation below 84% on walking is a reason to act.' },
-            { text: 'Long-term oxygen at home first', feedback: 'Resting SpO2 94% does not meet LTOT criteria.' },
-            { text: 'In-flight oxygen at 2 L/min without a hypoxic challenge test', correct: true, feedback: 'Correct. BTS 2022: SpO2 92-95% with walk desaturation below 84% and no hypercapnia can be given 2 L/min without testing.' },
+            { text: 'Start long-term oxygen at home before flying', feedback: 'Resting SpO2 94% does not meet LTOT criteria.' },
+            { text: '2 L/min in-flight oxygen without testing', correct: true, feedback: 'Correct. BTS 2022: SpO2 92-95% with walk desaturation below 84% and no hypercapnia can be given 2 L/min without a hypoxic challenge test.' },
           ],
         },
       ],
@@ -310,7 +310,7 @@ export const DOMAIN: Domain = {
           data: [{ label: 'pH', value: '7.24', flag: 'low' }, { label: 'PaCO2', value: '82 mmHg', flag: 'high' }, { label: 'PaO2', value: '180 mmHg', flag: 'high' }, { label: 'HCO3', value: '34 mmol/L', flag: 'high' }],
           choices: [
             { text: 'Remove all oxygen to drive breathing', feedback: 'Stopping oxygen abruptly can cause dangerous rebound hypoxemia.' },
-            { text: 'Switch to a Venturi mask titrated to SpO2 88-92%', correct: true, feedback: 'Correct. Controlled oxygen to 88-92% is the target; Austin showed lower PaCO2 and mortality with titration.' },
+            { text: 'Venturi mask, target SpO2 88-92%', correct: true, feedback: 'Correct. Switch to a Venturi mask and titrate: controlled oxygen to 88-92% is the target; Austin showed lower PaCO2 and mortality with titration.' },
             { text: 'Keep 15 L/min because SpO2 is good', feedback: 'Hyperoxia is driving the CO2 rise.' },
           ],
         },
@@ -318,8 +318,8 @@ export const DOMAIN: Domain = {
           prompt: 'After nebulized bronchodilators, prednisone and controlled oxygen, the repeat gas shows persisting acidosis. The patient is now more awake.',
           data: [{ label: 'pH', value: '7.28', flag: 'low' }, { label: 'PaCO2', value: '72 mmHg', flag: 'high' }, { label: 'SpO2', value: '90%' }],
           choices: [
-            { text: 'Start NIV', correct: true, feedback: 'Right. pH below 7.35 with high PaCO2 despite optimal medical therapy is the BTS/ICS indication.' },
-            { text: 'Intubate immediately', feedback: 'The patient is awake and improving; NIV comes first with pH above 7.25.' },
+            { text: 'Start noninvasive ventilation', correct: true, feedback: 'Right. pH below 7.35 with high PaCO2 despite optimal medical therapy is the BTS/ICS indication.' },
+            { text: 'Intubate and ventilate immediately', feedback: 'The patient is awake and improving; NIV comes first with pH above 7.25.' },
             { text: 'High-flow nasal oxygen instead', feedback: 'ERS recommends NIV before high-flow in hypercapnic acidosis.' },
           ],
         },
@@ -335,9 +335,9 @@ export const DOMAIN: Domain = {
           prompt: 'Sputum is thick and green, with more volume than usual. Antibiotic?',
           data: [{ label: 'Sputum', value: 'Purulent, increased volume' }],
           choices: [
-            { text: 'Yes, for 5 days', correct: true, feedback: 'Right. Purulence with more volume, and ventilatory support, both favor antibiotics; GOLD 2026 gives 5 days.' },
-            { text: 'No, antibiotics never help exacerbations', feedback: 'Anthonisen found benefit, most with purulence.' },
-            { text: 'Yes, for 14 days', feedback: 'Longer courses add resistance and side effects without benefit.' },
+            { text: 'Yes, an antibiotic for 5 days', correct: true, feedback: 'Right. Purulence with more volume, and ventilatory support, both favor antibiotics; GOLD 2026 gives 5 days.' },
+            { text: 'No, antibiotics never help', feedback: 'Anthonisen found benefit, most with purulence.' },
+            { text: 'Yes, an antibiotic for 14 days', feedback: 'Longer courses add resistance and side effects without benefit.' },
           ],
         },
         {
@@ -346,7 +346,7 @@ export const DOMAIN: Domain = {
           choices: [
             { text: 'Increase IPAP and recheck in 4 hours', feedback: 'With falling consciousness and vomiting the airway is at risk; do not wait.' },
             { text: 'Switch to 100% oxygen by mask', feedback: 'This worsens hypercapnia.' },
-            { text: 'Intubate and ventilate', correct: true, feedback: 'Correct. Worsening acidosis on NIV with airway risk is a BTS/ICS indication; NIV must not delay intubation.' },
+            { text: 'Intubate and ventilate now', correct: true, feedback: 'Correct. Worsening acidosis on NIV with airway risk is a BTS/ICS indication; NIV must not delay intubation.' },
           ],
         },
       ],
@@ -363,26 +363,26 @@ export const DOMAIN: Domain = {
           prompt: 'On arrival there is no ABG yet. Grade the exacerbation.',
           data: [{ label: 'Dyspnea VAS', value: '7/10', flag: 'high' }, { label: 'RR', value: '26/min', flag: 'high' }, { label: 'HR', value: '102/min', flag: 'high' }, { label: 'SaO2 room air', value: '93%' }, { label: 'CRP', value: '25 mg/L', flag: 'high' }],
           choices: [
-            { text: 'Mild', feedback: 'Four of five variables cross their thresholds; three are enough for moderate.' },
+            { text: 'Mild, so no blood gas is needed', feedback: 'Four of five variables cross their thresholds; three are enough for moderate.' },
             { text: 'Moderate, and get a blood gas', correct: true, feedback: 'Correct. Four variables make it moderate; only hypercapnic acidosis on a gas would make it severe.' },
-            { text: 'Severe', feedback: 'Severe needs PaCO2 above 45 mmHg with pH below 7.35.' },
+            { text: 'Severe, on clinical grounds alone', feedback: 'Severe needs PaCO2 above 45 mmHg with pH below 7.35.' },
           ],
         },
         {
           prompt: 'Chest X-ray is clear. Blood eosinophils are 0.05 × 10⁹/L. Sputum is white. What treatment fits best?',
           data: [{ label: 'Eosinophils', value: '0.05 × 10⁹/L', flag: 'low' }, { label: 'Sputum', value: 'White, usual volume' }],
           choices: [
-            { text: 'Bronchodilators; steroids are likely to help less, and no antibiotic', correct: true, feedback: 'Right. Low eosinophils predict less steroid benefit (CORTICO-COP, GOLD), and without purulence an antibiotic adds little.' },
-            { text: 'Prednisone 60 mg for 14 days and an antibiotic', feedback: 'Too long, too high, and the antibiotic lacks an indication.' },
+            { text: 'Bronchodilators, no antibiotic; steroids help less', correct: true, feedback: 'Right. Steroids are likely to help less: low eosinophils predict less steroid benefit (CORTICO-COP, GOLD), and without purulence an antibiotic adds little.' },
+            { text: 'Prednisone 60 mg daily for 14 days and an antibiotic', feedback: 'Too long, too high, and the antibiotic lacks an indication.' },
             { text: 'IV methylprednisolone and IV antibiotics for 7 days', feedback: 'This is a moderate exacerbation without purulence; this adds harm.' },
           ],
         },
         {
           prompt: 'On day 3 the patient is ready to go home. Which plan should be in the discharge letter?',
           choices: [
-            { text: 'Review in 6 months, no other changes', feedback: 'Too late; GOLD advises follow-up within 1 month.' },
+            { text: 'Clinic review in 6 months, with no other changes', feedback: 'Too late; GOLD advises follow-up within 1 month.' },
             { text: 'Start rehabilitation on the ward before discharge', feedback: 'ERS/ATS 2017 suggests against starting rehabilitation during the admission.' },
-            { text: 'Rehabilitation within 3 weeks, follow-up within 1 month, inhaler review', correct: true, feedback: 'Correct. Post-exacerbation rehabilitation cut readmissions (OR 0.44).' },
+            { text: 'Rehabilitation by 3 weeks, follow-up by 1 month', correct: true, feedback: 'Correct. Post-exacerbation rehabilitation cut readmissions (OR 0.44). The plan should also include an inhaler review.' },
           ],
         },
         {

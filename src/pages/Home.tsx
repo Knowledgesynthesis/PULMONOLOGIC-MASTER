@@ -10,13 +10,13 @@ import { Ring } from '@/components/ui/Ring';
 import { TopicIcon } from '@/components/ui/TopicIcon';
 
 const CHANGED = [
-  'SOFA-2 (JAMA 2025) rescored the organs, and new Surviving Sepsis guidelines for adults and children came out in 2026.',
-  'Surviving Sepsis 2026 still suggests steroids and vasopressin in septic shock but no longer gives a dose or a norepinephrine trigger for either.',
-  'Phoenix criteria (2024) define pediatric sepsis by organ dysfunction, replacing the 2005 SIRS-based definitions.',
-  'The 2024 hyperglycemic crises consensus counts glucose ≥200 mg/dL or known diabetes, so euglycemic DKA meets criteria.',
-  'HIV guidance (May 2026): start PCP prophylaxis only when CD4 is below 200.',
-  'Avacopan: the FDA proposed withdrawing approval in April 2026, and the ADVOCATE trial was retracted in June 2026.',
-  'Dupilumab was approved for bullous pemphigoid in June 2025, and Duke-ISCVID 2023 replaced the modified Duke criteria.',
+  'Spirometry is read against the race-neutral GLI Global equations and the LLN (z −1.645), as the 2023 ATS statement and ERS/ATS 2022 advise.',
+  'ERS/ATS 2022 calls a bronchodilator response positive at >10% of predicted FEV1 or FVC; GINA 2026 still uses ≥12% and ≥200 mL for diagnosis.',
+  'GINA 2026 grades asthma attacks in four classes, sets the severe SpO₂ line at <92% and drops heart rate from the grading.',
+  'GOLD 2026 puts a patient in group E after a single moderate exacerbation; GOLD 2027 starts group A on a LAMA.',
+  'Ensifentrine (2024), dupilumab (2024) and mepolizumab (2025) are now FDA-approved for COPD; depemokimab (2025) for severe asthma.',
+  'Brensocatib (2025) is approved for non-CF bronchiectasis from age 12; nerandomilast (2025) is a third antifibrotic for IPF and PPF.',
+  'Infants get RSV protection from a maternal vaccine or a long-acting antibody: nirsevimab or, since 2025, clesrovimab.',
 ];
 
 export default function Home() {
@@ -32,8 +32,8 @@ export default function Home() {
         <div className="absolute -right-12 -top-12 h-52 w-52 rounded-full bg-primary/10" />
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
           <div className="min-w-0 flex-1">
-            <h1 className="text-3xl font-bold tracking-tight">Multisystem Master</h1>
-            <p className="mt-2 max-w-xl text-muted-foreground">Sepsis and shock, DKA and acid-base, autoimmune disease and vasculitis, infections, toxicology and the skin as a systemic clue. Run the simulators, read the tracings, work the cases. Every number links to its source.</p>
+            <h1 className="text-3xl font-bold tracking-tight">Pulmonologic Master</h1>
+            <p className="mt-2 max-w-xl text-muted-foreground">Spirometry, lung volumes, DLCO and blood gases; asthma and COPD from diagnosis to the acute attack; ventilation, and the conditions that mimic them. Generate flow-volume loops, interpret real reports, walk the GINA and GOLD pathways and work the cases. Every number links to its source.</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Link to={`/learn/${next.id}`} className="inline-flex items-center gap-1 rounded-xl bg-primary px-4 py-2 font-medium text-primary-foreground">{overall > 0 ? 'Continue' : 'Start'}: {next.name} <ArrowRight className="h-4 w-4" /></Link>
               <Link to="/practice" className="inline-flex items-center gap-1 rounded-xl border px-4 py-2 font-medium">Quiz me</Link>

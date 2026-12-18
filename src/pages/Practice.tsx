@@ -42,7 +42,7 @@ export default function Practice() {
     <div className="mx-auto max-w-2xl space-y-5">
       <div>
         <h1 className="text-2xl font-bold">Practice</h1>
-        <p className="text-muted-foreground">Mixed questions across all fourteen topics, with the reason and source after each answer. Retry what you missed until it sticks.</p>
+        <p className="text-muted-foreground">Mixed questions across all eighteen topics, with the reason and source after each answer. Retry what you missed until it sticks.</p>
       </div>
       <div>
         <div className="mb-2 text-sm font-semibold">Topics <span className="font-normal text-muted-foreground">(none selected = all)</span></div>
