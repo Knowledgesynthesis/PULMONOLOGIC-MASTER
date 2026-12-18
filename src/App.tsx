@@ -1,39 +1,48 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
-import Layout from './components/Layout'
-import Home from './pages/Home'
-import Asthma from './pages/Asthma'
-import COPD from './pages/COPD'
-import ACO from './pages/ACO'
-import PFT from './pages/PFT'
-import FlowLoops from './pages/FlowLoops'
-import Differentials from './pages/Differentials'
-import Pharmacology from './pages/Pharmacology'
-import Emergency from './pages/Emergency'
-import Cases from './pages/Cases'
-import Assessment from './pages/Assessment'
-import Glossary from './pages/Glossary'
-import Settings from './pages/Settings'
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Shell } from '@/components/layout/Shell';
+import Home from '@/pages/Home';
+
+const Learn = lazy(() => import('@/pages/Learn'));
+const LearnTopic = lazy(() => import('@/pages/LearnTopic'));
+const Cases = lazy(() => import('@/pages/Cases'));
+const CasePage = lazy(() => import('@/pages/CasePage'));
+const Practice = lazy(() => import('@/pages/Practice'));
+const Flashcards = lazy(() => import('@/pages/Flashcards'));
+const Formulas = lazy(() => import('@/pages/Formulas'));
+const Sources = lazy(() => import('@/pages/Sources'));
+const NotFound = lazy(() => import('@/pages/NotFound'));
+
+const OLD: [string, string][] = [
+  ['/asthma', '/learn/asthma-tx'], ['/copd', '/learn/copd-dx'], ['/aco', '/learn/overlap'], ['/pft', '/learn/pft-interp'],
+  ['/flow-loops', '/learn/loops'], ['/differentials', '/learn/mimics'], ['/pharmacology', '/learn/copd-tx'], ['/emergency', '/learn/asthma-attack'],
+  ['/assessment', '/practice'], ['/glossary', '/flashcards'], ['/settings', '/sources'],
+];
 
 export default function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="asthma" element={<Asthma />} />
-          <Route path="copd" element={<COPD />} />
-          <Route path="aco" element={<ACO />} />
-          <Route path="pft" element={<PFT />} />
-          <Route path="flow-loops" element={<FlowLoops />} />
-          <Route path="differentials" element={<Differentials />} />
-          <Route path="pharmacology" element={<Pharmacology />} />
-          <Route path="emergency" element={<Emergency />} />
-          <Route path="cases" element={<Cases />} />
-          <Route path="assessment" element={<Assessment />} />
-          <Route path="glossary" element={<Glossary />} />
-          <Route path="settings" element={<Settings />} />
-        </Route>
-      </Routes>
-    </Router>
-  )
+    <BrowserRouter>
+      <Shell>
+        <Suspense fallback={<div className="py-20 text-center text-muted-foreground">Loading…</div>}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/learn" element={<Learn />} />
+            <Route path="/learn/:id" element={<LearnTopic />} />
+            <Route path="/cases" element={<Cases />} />
+            <Route path="/cases/:id" element={<CasePage />} />
+            <Route path="/practice" element={<Practice />} />
+            <Route path="/flashcards" element={<Flashcards />} />
+            <Route path="/formulas" element={<Formulas />} />
+            <Route path="/sources" element={<Sources />} />
+            {/* links from the first version of the app */}
+            {OLD.flatMap(([from, to]) => [
+              <Route key={from} path={from} element={<Navigate to={to} replace />} />,
+              <Route key={from + '/*'} path={from + '/*'} element={<Navigate to={to} replace />} />,
+            ])}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </Shell>
+    </BrowserRouter>
+  );
 }
